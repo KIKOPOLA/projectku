@@ -21,6 +21,11 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'money',
+        'premium_currency',
+        'level',
+        'exp',
+        'gacha_pity_count',
     ];
 
     /**
@@ -44,5 +49,15 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function items()
+    {
+        return $this->hasMany(UserItem::class);
+    }
+
+    public function characters()
+    {
+        return $this->hasMany(UserCharacter::class);
     }
 }

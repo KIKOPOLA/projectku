@@ -29,8 +29,9 @@
 
             <!-- Page Content -->
            <main>
-    @yield('content')
-</main>
+                @yield('content')
+                {{ $slot ?? '' }}
+            </main>
 
         </div>
     </body>
